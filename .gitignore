@@ -1,0 +1,7 @@
+# Private career evidence and local repository review; never portfolio content.
+.local/
+
+# Frontend dependencies and generated output
+web/node_modules/
+web/dist/
+web/.astro/

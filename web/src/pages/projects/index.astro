@@ -1,0 +1,6 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import projects from '../../../../content/projects.json';
+---
+<Layout title="Projects — Bryan Yang" active="projects"><section class="page-heading"><span class="eyebrow">THE WORK, AND THE THINKING BEHIND IT</span><h1>Projects<span class="accent">.</span></h1><p>Systems, experiments, and the decisions that shape them.</p></section><div class="project-grid all-projects">{projects.map((project,i) => <ProjectCard project={project} number={`0${i+1}`} />)}</div><aside class="quiet-note">This collection is taking shape. More case studies will be added as contributions and evidence are reviewed.</aside></Layout>

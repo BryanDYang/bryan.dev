@@ -1,0 +1,11 @@
+---
+const { project, number = '01' } = Astro.props;
+---
+<a class:list={['project-card', project.kind]} href={`/projects/${project.id}/`}>
+  <div class="project-art" aria-hidden="true">
+    <div class="art-top"><span>{project.kind === 'guardian' ? 'EVIDENCE → ACTION' : 'CAPTURE → REFLECT → SHARE'}</span><span>↗</span></div>
+    <div class="flow-diagram">{project.diagram.map((label: string, i: number) => <><div class:list={['flow-node', { 'flow-primary': i === 1 }]}><span class="node-symbol">{i === 0 ? '≋' : i === 1 ? '✳' : '↗'}</span><span>{label}</span><span class="node-dot"></span></div>{i < 2 && <span class="flow-line">→</span>}</>)}</div>
+    <div class="art-bottom"><span class="signal-dot"></span><span>{project.kind === 'guardian' ? 'Context worth keeping.' : 'Small updates. A lasting record.'}</span><span class="art-index">{number} / SYSTEM STUDY</span></div>
+  </div>
+  <div class="project-copy"><div class="eyebrow">{project.category}<span aria-hidden="true">↗</span></div><h3>{project.title}</h3><p>{project.summary}</p><div class="tags">{project.tags.map((tag: string) => <span>{tag}</span>)}</div></div>
+</a>

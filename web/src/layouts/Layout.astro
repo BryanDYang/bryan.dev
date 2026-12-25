@@ -1,0 +1,37 @@
+---
+import '../styles/global.css';
+const { title = 'Bryan Yang — AI & backend engineering', description = 'Projects, engineering notes, and a closer look at how things are built.', active = 'home' } = Astro.props;
+const links = [{id:'home',label:'Home',href:'/'},{id:'projects',label:'Projects',href:'/projects/'},{id:'notes',label:'Notes',href:'/notes/'},{id:'resume',label:'Résumé',href:'/resume/'}];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} /><meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" /><title>{title}</title>
+    <script is:inline>
+      (() => { let mode = 'system'; try { const value = localStorage.getItem('bryan-theme'); if (['system','light','dark'].includes(value)) mode = value; } catch {} document.documentElement.dataset.mode = mode; document.documentElement.dataset.theme = mode === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : mode; })();
+    </script>
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <div class="preview-notice">DESIGN PREVIEW <span>·</span> Content is a working draft</div>
+    <header class="site-header shell">
+      <a class="wordmark" href="/" aria-label="Bryan.dev home">bryan<span>.dev</span><i aria-hidden="true"></i></a>
+      <nav aria-label="Main navigation">{links.map(link => <a href={link.href} aria-current={active === link.id ? 'page' : undefined}>{link.label}</a>)}</nav>
+      <a class="header-github" href="https://github.com/BryanDYang" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+    </header>
+    <main id="main" class="shell"><slot /></main>
+    <footer class="site-footer shell">
+      <div><a class="wordmark" href="/">bryan<span>.dev</span></a><p>A little more thoughtful with every iteration.</p></div>
+      <div class="footer-right"><label for="theme">Appearance</label><select id="theme" aria-label="Appearance"><option value="system">System</option><option value="light">Light · Latte</option><option value="dark">Dark · Mocha</option></select><span class="footer-year">© {new Date().getFullYear()} Bryan Yang</span></div>
+    </footer>
+    <script>
+      const select = document.querySelector<HTMLSelectElement>('#theme');
+      const media = matchMedia('(prefers-color-scheme: dark)');
+      function apply(mode: string) { document.documentElement.dataset.mode = mode; document.documentElement.dataset.theme = mode === 'system' ? (media.matches ? 'dark' : 'light') : mode; }
+      if (select) { select.value = document.documentElement.dataset.mode || 'system'; select.addEventListener('change', () => { apply(select.value); try { localStorage.setItem('bryan-theme', select.value); } catch {} }); }
+      media.addEventListener('change', () => { if (document.documentElement.dataset.mode === 'system') apply('system'); });
+    </script>
+  </body>
+</html>

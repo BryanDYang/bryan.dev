@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import projects from '../../../content/projects.json';
+---
+<Layout>
+  <section class="hero">
+    <div class="eyebrow hero-kicker"><span class="signal-dot"></span> BRYAN YANG <span class="kicker-divider">/</span> AN ENGINEERING NOTEBOOK</div>
+    <h1>Thoughtful systems.<br /><span>Useful things.</span></h1>
+    <p class="hero-description">I’m Bryan. I work at the intersection of AI and backend engineering—connecting ideas, building systems, and learning from what happens next.</p>
+    <div class="hero-actions"><a class="button" href="/projects/">Explore my work <span aria-hidden="true">↗</span></a><a class="text-link" href="/resume/">A little about me <span aria-hidden="true">→</span></a></div>
+    <div class="hero-footnote"><span>01 — BUILD</span><span>02 — EVALUATE</span><span>03 — ITERATE</span><span class="footnote-line"></span></div>
+  </section>
+  <section class="work-section" aria-labelledby="work-title">
+    <div class="section-heading"><div><span class="eyebrow">A CLOSER LOOK</span><h2 id="work-title">Selected work<span class="count">02</span></h2></div><a class="text-link" href="/projects/">All projects <span aria-hidden="true">↗</span></a></div>
+    <div class="project-grid">{projects.map((project, i) => <ProjectCard project={project} number={`0${i+1}`} />)}</div>
+  </section>
+  <section class="notes-section" aria-labelledby="notes-title">
+    <div class="section-heading"><div><span class="eyebrow">THINKING OUT LOUD</span><h2 id="notes-title">From the notebook</h2></div><a class="text-link" href="/notes/">All notes <span aria-hidden="true">↗</span></a></div>
+    <a class="note-row" href="/notes/starting-small/"><span class="note-category">BUILD NOTES</span><div><h3>Starting small, with room to grow</h3><p>The choices behind the first iteration of this site.</p></div><span class="note-meta">3 min <span aria-hidden="true">↗</span></span></a>
+  </section>
+  <section class="about-strip"><span class="about-symbol" aria-hidden="true">✳</span><div><h2>Good work starts with a good question.</h2><p>See what I’m exploring, building, and learning along the way.</p></div><a class="text-link" href="https://github.com/BryanDYang" target="_blank" rel="noreferrer">Find me on GitHub <span aria-hidden="true">↗</span></a></section>
+</Layout>

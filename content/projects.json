@@ -1,0 +1,68 @@
+[
+  {
+    "id": "guardian-agent",
+    "title": "Guardian Agent",
+    "category": "AI systems",
+    "summary": "From meeting conversations to evidence, decisions, and accountable follow-through.",
+    "tags": [
+      "Retrieval",
+      "Evaluation",
+      "Agent workflows"
+    ],
+    "diagram": [
+      "Conversation",
+      "Evidence",
+      "Follow-through"
+    ],
+    "kind": "guardian",
+    "question": "How can a meeting assistant make its answers traceable?",
+    "description": "A team project exploring meeting evidence, retrieval, and follow-through. The case study will examine the path from a conversation to an answer that can be checked against its source.",
+    "sections": [
+      {
+        "title": "The problem",
+        "text": "Meetings produce more than transcripts. Decisions, commitments, and unresolved questions need context that people can return to."
+      },
+      {
+        "title": "The engineering questions",
+        "text": "How should evidence be retrieved? What makes an answer useful and verifiable? How should extraction quality and response latency be evaluated together?"
+      },
+      {
+        "title": "Contribution and evidence",
+        "text": "The full case study is being prepared. Individual contributions, evaluation results, and source links will be reviewed before publication."
+      }
+    ]
+  },
+  {
+    "id": "bryan-dev",
+    "title": "A portfolio that grows with the work",
+    "category": "Building in public",
+    "summary": "A small, durable home for projects, engineering notes, and the stories behind them.",
+    "tags": [
+      "Astro",
+      "Content modeling",
+      "Python \u00b7 planned"
+    ],
+    "diagram": [
+      "Work",
+      "Career stories",
+      "Portfolio"
+    ],
+    "kind": "portfolio",
+    "question": "How do you keep a portfolio current without rewriting it?",
+    "description": "This website begins with a static frontend and structured project records. The next stages introduce a private career journal and reviewed exports into the public site.",
+    "sections": [
+      {
+        "title": "Start with the foundation",
+        "text": "The first iteration uses Astro, shared layouts, and structured project records. Pages are generated ahead of time, keeping the portfolio independent of a running AI service."
+      },
+      {
+        "title": "One source for content",
+        "text": "Project cards and case-study pages read the same records. Future r\u00e9sum\u00e9 workflows can build on that foundation rather than maintaining a second set of facts."
+      },
+      {
+        "title": "What comes next",
+        "text": "A private career journal, evidence-backed drafts, and a maintenance workflow are planned. These features are not yet implemented."
+      }
+    ]
+  }
+]

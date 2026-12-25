@@ -1,0 +1,7 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import projects from '../../../../content/projects.json';
+export function getStaticPaths() { return projects.map(project => ({params:{slug:project.id},props:{project}})); }
+const { project } = Astro.props;
+---
+<Layout title={`${project.title} — Bryan Yang`} active="projects"><article class="article"><a class="back-link" href="/projects/">← All projects</a><header class="article-heading"><span class="eyebrow">{project.category} · CASE STUDY DRAFT</span><h1>{project.title}</h1><p>{project.description}</p><div class="tags">{project.tags.map(tag => <span>{tag}</span>)}</div></header><div class="article-callout"><span class="eyebrow">THE QUESTION</span><h2>{project.question}</h2></div>{project.sections.map(section => <section class="prose-section"><h2>{section.title}</h2><p>{section.text}</p></section>)}<div class="article-end"><span class="signal-dot"></span> A working record, with more to come.</div></article></Layout>
